@@ -60,74 +60,47 @@ render() {
 ```
 A more complex form definition you can finde at [Test Form](../blob/master/src/samples/test.json)<br/>
 
+Here you see two main differences from the JSON from formgen-react
+1. The Controls that are bound to SharePoint has an attribute "dataProviderConfigKeys". At the moment only one key per control is allowed. It is the reference to the key in the sp_config section.
+2. The sp_config section. Here all Keys used in this JSON are defined. Each define an set for a given list (or for cascader or custom a list tree)
+3. 
 ## Form properties
-The "Form" react component has the following public properties:
-
-| Property Name | Type | Required | Description |
-| ------------- | ------------- | ------------- | ------------- |
-| jsonFormData | Json object | yes | See [Form scheme](#form-scheme) |
-| customControls | DynamicControl[] | no | If control type of "custom" is used. See [Custom enhancements](./Custom-enhancements) |
-| customValidators | CustomValidator[] | no | If validator type of "custom" is used. See [Validators](./Validators) |
-| customActions | CustomActions[] | no | Actions for CustomButton. See [Custom enhancements](./Custom-enhancements) |
-| dataBinders | DataBinder[] | no | Databinding methods for controls. See [Databinding](./Databinding) | 
-| formDidMount | event: (controls:GenericFormInput[]): void | no | Event called when the form is mounted. In the parameter "controls" are all mounted Generic Controls available. See [Event handling](./Event-handling) |
-| onSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. The used Json with filled "value" properties for the controls is set as "formData". Only called if the form is valid |
-| onInvalidSubmitForm | event: (formData: any): void | no | Event called when SubmitButton is clicked. But the form is not valid. The used Json with filled "value" properties for the controls (all those are valid at this time) set as "formData". |
-| onCancelForm | event: void | no | Event called when the "CancelButton" is clicked |
-| onUpdated | event:(key: string, value: any): void | no | Event then any control has updated (only if valid). The key is the full Control id (see [Control Ids](#control-ids)). the Value the object comming from the control. This value whill also be used as "value" for the JSON control property |
-| showErrorsWhenPristine | boolean | no | If true then shows the error message also direct when loaded and the form is untouched |
-| Language | string | no | If not set then the browser language is used to decide the used langauge. If you want to set any other supported language then set the two letter language identifier here (en, de, it, es, fr) |
+They are the same as for formgen-react. 
 
 ## JSON scheme explanations
-Here a short explanation from the nodes in the scheme. Fore more Info see other parts of this documentation:
+Only the differences are here documented. The use of the property "dataProviderConfigKeys" is discribed above. Now lets see how to configure each of those keys. Also the feature how to translate the loaded data.
 
 ### Form scheme 
-[JSON Scheme](../blob/master/src/schemas/jfrom-schema.json)
+[JSON Scheme](../blob/master/src/schemas/sp-jfrom-schema.json)
+
+Only the sp_config section and the dataProviderConfigKeys is added. 
+
+### Data Binder sheme
+[JSON Scheme](../blob/master/src/schemas/sp-databinder-config-schema.json)
 
 | Attribut Name | Parent | Type | Required | Description |
 | ------------- | ------------- |------------- | ------------- | ------------- |
-| id | n/a | string | yes | Root identifier for the form. See [Control Ids](#control-ids) |
-| title | n/a | string | no | Title of the Form |
-| theme | n/a |string | no | Theme from UI Fabric. E.g. "red" |
-| title_trans | n/a | object | no | Translations for the form title. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
-| label_with | n/a | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in this form (if not overwritten by column with) |
-| rows | n/a | row array | yes | All rows in the Form |
-| [row] | rows | object | min 1 | One row object in the rows array |
-| columns | row | column array | yes | All columns in this row |
-| [column] | columns | object | min 1 | One column object in the collumns array |
-| label_with | column | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in this column |
-| css_class | column | string | no | Defines any loaded css class that overwrite the styles for this column |
-| styles | column | object | no | See <a href="https://www.reactenlightenment.com/react-jsx/5.6.html">Inline CSS in JSX</a> (not recommanedet to use) for this column |
-| controls | control | control array | yes | All controls in this column |
-| [control] | controls | object | min 1 | One control object in the controls array |
-| id | control | string | yes | Unique string in this columns array. See [Control Ids](#control-ids) |
-| title | control | string | no | Title of the control (label) |
-| title_trans | control | object | no | Translations for the title (label). See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
-| info | control | string | no | Renders a small (i) icon on the right side that shows this html text as callout by hovering |
-| info_trans | control | object | no | Translations for the info html message. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
-| info_action | control | object | no | Show a link at the bottom of the info callout |
-| link | info_action | string | no | Is a absolut or relative link for the info action Link |
-| text | info_action | string | no | Is the link text for the info action link |
-| value | control | object (any) | no | Stores the value from the control as an "any" object. Can also be used as default initial value |
-| css_class | control | string | no | Defines any loaded css class that overwrite the styles for this control |
-| styles | control | object | no | See <a href="https://www.reactenlightenment.com/react-jsx/5.6.html">Inline CSS in JSX</a> (not recommanedet to use) for this control |
-| databinders | control | string array | no | Defines the databinding methods. See [Databinding](./Databinding) |
-| validators | control | validator array | no | Defines the used validators for this control |
-| [validator] | validators | object | min 1 | Defines an validator. See [Validators](./Validators) |
-| validator_type | validator | enum | yes | See [Validators](./Validators) |
-| message | validator | string | no | The text to show when validation fail |
-| message_trans | validator | object | no | Translations for the error message. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
-| value | validator | number | no (depends on validatior_type) | Any value defines limits (e.g. minValue) |
-| regex | validator | string | only for regex type | Any valid regular expression See <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp">RegExp</a> |
-| custom_type | validator | string | only for custom type | any string that defines an custom validator id. See [Validators](./Validators) |
-| label_position | control | enum | no (default is top) | Defines the positio of the label: right, left or top. See [Label Positions](./Control-rendering#label-positions) |
-| control_type | control | enum | yes | Defines the type of the control. See [Control types](./Control-types) |
-| customtype_name | control | string | no (depend on type) | Name of any custom type. For CustomButton the custom action type, and in case of a custom control the type of the custom control type. See [Custom enhancements](./Custom-enhancements) |
-| subrows | control | array of row | no | Can be used for Checkbox and Toggle type. This Rows are only displayd if toggle or checkbox is activated |
-| subcontrols | control | array of control | no | Can be used for Checkbox, Toggle and MUSST be used for TabContainers. In TabContainers this array defines the used Tabs. |
-| subcontrol_label_with | control | int | no | The with in a number defined by <a href="https://developer.microsoft.com/en-us/fabric#/styles/layout">UI Fabric Layouts</a>, Specify the with of all labels in the "subcontrols" (1-12) |
-| config | control | object | no | Control configuration. Depending on the Type. See [Control types](./Control-types#configuration-from-the-controls) |
-| config_trans | control | object | no | Translations for the properties in the config object. See [Translation](./Translation-Localization) and [Object Translation scheme](#object-translations-scheme) |
+| sp_config | n/a | object | not | The config node for the sharepoint databinders |
+| base_url | sp_config | string | no | If the lists are defined in a subsite from the current then define here the url for this subsite starting with a / |
+| lists | sp_config | list array | yes | All used sharepoint lists in the form |
+| [list] | lists | object | min 1 | One list object in the lists array |
+| key | list | string | yes | The key used in the controls dataProviderConfigKeys as referenc. Any unique string (no special chars) |
+| config | list | object | yes | The config object for the list |
+| key_field | config | string | yes | The internal name form the field with the key. In the most cases it should be ID |
+| web_url | config | string | no | The url relative to the base_url for this list |
+| list_name | config | string | yes | The Display Name from the List (if the display name form the list is translated then you has also give all translations for this List name) |
+| view_name | config | string | no | The name of the view to use for the filter. If not set den the default view is used. |
+| display_format | config | string | no | Any dipslay format for the defined display_fields. Eg if you have defined two display_fields then you could format it like "{texts[0]} any text {texts[1]}" then the variables would be replaced with the output of the two diaply_fields |
+| display_fields | fields arrray | yes | At least one field that should be used for displaying |
+| [display_field] | display_fields | object | min 1 | Defines a filed to display in the dropdown or other controls |
+| internal_name | display_field | string | yes | The internal name of the field to show |
+| display_format | display_field | string | no | Any dipslay format for the field. Use the variable {fieldValue} as placeholder for the ouput of the field. E.g. "Test: {fieldValue}" |
+| child_lists | config | array of child_list | no | Only used for Cascading DropDown and can be used for custom controls. Defines all child lists that has an relaiton to the parent list |
+| [child_list] | child_lists | object | min 1 | Configure an child list |
+| parent_field | child_list | string | yes | The internal field in the child list that has an relation (Lookup field) to the parent list |
+| child_config | child_list | object | yes | The same object as for "config" in this table (with this it will be a recursive tree) |
+| child_config_trans | child_list | object | Translations for the properties in the child_config object. See [Object Translation scheme](#object-translations-scheme) |
+| config_trans | list | object | Translations for the properties in the config object. See [Object Translation scheme](#object-translations-scheme) |
 
 ### Translation scheme
 [JSON Scheme](../blob/master/src/schemas/translation-schema.json)
@@ -149,14 +122,15 @@ The default value is in any case the origin string (e.g. "title"). This will be 
 | ------------- | ------------- | ------------- | ------------- |
 | properties | array of property | yes | Array of properties that must be translated |
 | [property] | object | min 1 | Translation for a given property |
-| key | string | yes | The property name that must have an translation |
+| key | string | yes | The property name that must have an translation See [Translation Keys](#translation-keys) |
 | object_trans | object | no | Translations for the property. See [Translation](./Translation-Localization) and [Translation scheme](#translation-scheme) |
 
 For example see [Control types config example](./Control-types#example)
 
-### Control Ids
-The Ids are used to identify an control uniquly from other controls. Internaly the id will be concatinaed. So if you have an control in a tabcontainer and a tab then the id for the control in this tab look like:
+#Translation Keys
+The key is bild with all Internal Javascript Names. So see at the folder "objects" the mapping classes from JSON to the Javascript objects how they are called. Then you can collect them together. If an array should be selected then use [i] (i = index) to select the item. E.G.
 
-"formId.TabContainerId.TabId.controlid"
-
-But you only need to add "controlid" in the control id attribute. The full control id will be used for [Databinding](./Databinding).
+```JSON
+"DisplayFields[0].InternalName"
+```
+would define an translation for the JSON display_fields the first item and there for the internal_name. With this you could select another field for each language.
