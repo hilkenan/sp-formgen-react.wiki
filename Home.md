@@ -91,7 +91,7 @@ Only the sp_config section and the dataProviderConfigKeys is added.
 | list_name | config | string | yes | The Display Name from the List (if the display name form the list is translated then you has also give all translations for this List name) |
 | view_name | config | string | no | The name of the view to use for the filter. If not set den the default view is used. |
 | display_format | config | string | no | Any dipslay format for the defined display_fields. Eg if you have defined two display_fields then you could format it like "{texts[0]} any text {texts[1]}" then the variables would be replaced with the output of the two diaply_fields |
-| display_fields | fields arrray | yes | At least one field that should be used for displaying |
+| display_fields | config | fields array | yes | At least one field that should be used for displaying |
 | [display_field] | display_fields | object | min 1 | Defines a filed to display in the dropdown or other controls |
 | internal_name | display_field | string | yes | The internal name of the field to show |
 | display_format | display_field | string | no | Any dipslay format for the field. Use the variable {fieldValue} as placeholder for the ouput of the field. E.g. "Test: {fieldValue}" |
@@ -99,8 +99,8 @@ Only the sp_config section and the dataProviderConfigKeys is added.
 | [child_list] | child_lists | object | min 1 | Configure an child list |
 | parent_field | child_list | string | yes | The internal field in the child list that has an relation (Lookup field) to the parent list |
 | child_config | child_list | object | yes | The same object as for "config" in this table (with this it will be a recursive tree) |
-| child_config_trans | child_list | object | Translations for the properties in the child_config object. See [Object Translation scheme](#object-translations-scheme) |
-| config_trans | list | object | Translations for the properties in the config object. See [Object Translation scheme](#object-translations-scheme) |
+| child_config_trans | child_list | object | no | Translations for the properties in the child_config object. See [Object Translation scheme](#object-translations-scheme) |
+| config_trans | list | object | no | Translations for the properties in the config object. See [Object Translation scheme](#object-translations-scheme) |
 
 ### Translation scheme
 [JSON Scheme](../blob/master/src/schemas/translation-schema.json)
