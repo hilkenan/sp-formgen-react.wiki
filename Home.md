@@ -65,7 +65,11 @@ Here you see two main differences from the JSON from formgen-react
 2. The sp_config section. Here all Keys used in this JSON are defined. Each define an set for a given list (or for cascader or custom a list tree)
 3. 
 ## Form properties
-They are the same as for formgen-react. 
+They are the same as for formgen-react plus and the following:
+
+| Property Name | Type | Required | Description |
+| ------------- | ------------- |------------- | ------------- | ------------- |
+| useLocalHost | boolean | not | If set to true then use the http://localhost:4323 as proxy to an sharepoint server |
 
 ## JSON scheme explanations
 Only the differences are here documented. The use of the property "dataProviderConfigKeys" is discribed above. Now lets see how to configure each of those keys. Also the feature how to translate the loaded data.
